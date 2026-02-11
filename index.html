@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!---ito po ang code pag import ng google fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <title>Resume-Home</title>
+    <style>
+        /*para po ito iset yung space between elements and containers with padding, para maset yung font ng webpage as yung inimport ko, and para mawala yung
+        mga underline sa anchor tag or <a> tag. naka asterisk po meaning maaaply ito sa kabuuhan ng webpage.*/
+        * {
+            padding: 0;                                             
+            font-family: "Bricolage Grotesque", sans-serif; 
+            text-decoration: none;                                                     
+        }
+
+        /*ito naman po ay pag set ng background and ng magiging itsura ng elements, background no repeat para hindi po mag ulit yung background kapag nag s-scroll,
+        though hindi naman nag s-scroll yung webpage in this situation, display flex para maging magkakatabi yung mga element sa loob, and flex direction para yung
+        mga elements ay mag automatically na mag tabi tabi vertically.*/
+        body {
+            background-image: url("https://wallpapercave.com/wp/wp2757874.gif");
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        /*Ito naman po ang ginamit ko pang design ng container ng navbar, justify content center para gumitna yung mga nav links, at display flex ulit para mag align sila horizontally.*/
+        .navbar {
+            display: flex;
+            background-color: #212D40;
+            justify-content: center;
+            padding: 18px;
+            width: 95%;
+            margin: auto;
+            border-radius: 14px;
+        }
+
+        /*ito po ginamit ko para maiba yung color at font size nung mga anchor tags na ic-click sa navbar.*/
+        .navbar a {
+            color: #FFFDD0;
+            font-size: 23px;
+        }
+
+        /*ito po ay yung design ng unordered list na ginamit sa paggagawa ng navbar, kagaya lang po ng parent container na navbar ay may same na css properties po sila,
+        ang nadagdag lang ay align items center para macenter yung mga element vertically.*/
+        .navbar ul {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+        }
+        
+        /*para po maalis yung list style na bullet na nakalagay by default sa mga unordered list.*/
+        .navbar li {
+            list-style: none;
+        }
+
+
+        /*ito naman po yung container ng aking text sa landing page, yung greetings at yung button. halos same code lang din po ng mga naunang elements.*/
+        .landing {
+            width: 95%;    
+            margin: auto;
+            height: 700px;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            align-items: center;
+            gap: 20px;
+            color: #FFFDD0;
+        }
+
+        /*ito naman po ay container ng text at button, ito ay optional lang pero nilagay ko pa rin kasi gusto ko may bukod na lalagyan yung text at button, plus meron
+        po kasi yang picture sa tabihan kanina pero inalis ko na po, bale text-align lang po nakalagay diyan to center para maging gitna yung mga text.*/
+        .introduction {
+            text-align: center;
+            width: 50%;
+
+        }
+
+        /*ito po ay pag reresize lang ng font ng h1 tag ko sa loob ng introduction na container.*/
+        .introduction h1 {
+            font-size: 50px;
+        }
+        
+        /*same concept pero sa paragraph tag imbis na sa h1.*/
+        .introduction p {
+            font-size: 30px;
+        }
+
+        /*pagdedesign ng button naman po ito, ito ay anchor tag lang na dinesignan ko lang po gamit background color at rounded corners para magmukhang button.*/
+        .button_container {
+            background-color: #212D40;
+            width: 180px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 48px;
+        }
+
+        /*tinanggal ko lang po yung text decoration sa anchor tag na nasa button at pinaltan yung font color.*/
+        .button_container a {
+            text-decoration: none;
+            color: #FFFDD0;
+        }
+
+        /*ito naman po yung code na kapag nilagay mo yung cursor mo sa text nung button ay mag iiba to ng color para maindicate na napipindot siya.*/
+        .button_container a:hover {
+            color: #9BDEAC;
+        }
+    </style>
+</head>
+<body>
+    <!---dito po yung paggagawa ng navigation bar gamit yung unordered list at anchor tag-->
+    <div class="navbar">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+    </div>
+
+    <!--ito naman po yung container na pinaglalagyan nung mga elements sa homepage, div element lang po siya, containing h1 tag for the title and paragraph tag for the sentence.-->
+    <div class="landing">
+        <div class="introduction">
+            <h1>Hi, I am Bruce Riego C. Marquez</h1>
+            <p>I am a college student at laguna State Polytechnic University San Pablo City Campus, currently taking Bachelor of Science in Information Technology. Pleased to meet you!</p>
+            <div class="button_container"> <!--ito po yung div kung saan nakastore yung anchor tag na ginawa kong button.-->
+                <a href="About.html">Learn More About Me!</a>
+            </div>
+        </div>
+        
+    </div>
+    
+</body>
+</html>

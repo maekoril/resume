@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!---ito po ang code pag import ng google fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    
+    <style>
+        /*para po ito iset yung space between elements and containers with padding, para maset yung font ng webpage as yung inimport ko, and para mawala yung
+        mga underline sa anchor tag or <a> tag. naka asterisk po meaning maaaply ito sa kabuuhan ng webpage.*/
+        * {
+            
+            padding: 0;
+            font-family: "Bricolage Grotesque", sans-serif;
+            color: #FFFDD0;
+            text-decoration: none;
+        }
+
+        /*ito naman po ay pag set ng background and ng magiging itsura ng elements, background no repeat para hindi po mag ulit yung background kapag nag s-scroll,
+        though hindi naman nag s-scroll yung webpage in this situation, display flex para maging magkakatabi yung mga element sa loob, and flex direction para yung
+        mga elements ay mag automatically na mag tabi tabi vertically.*/
+        body {
+            background-image: url("https://wallpapercave.com/wp/wp2757874.gif");
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        /*Ito naman po ang ginamit ko pang design ng container ng navbar, justify content center para gumitna yung mga nav links, at display flex ulit para mag align sila horizontally.*/
+        .navbar {
+            display: flex;
+            background-color: #212D40;
+            justify-content: space-around;
+            padding: 18px;
+            width: 95%;
+            margin: auto;
+            border-radius: 14px;
+            color: #FFFDD0;
+
+
+        }
+
+        /*ito po ay yung design ng unordered list na ginamit sa paggagawa ng navbar, kagaya lang po ng parent container na navbar ay may same na css properties po sila,
+        ang nadagdag lang ay align items center para macenter yung mga element vertically.*/
+        .navbar ul {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 60px;
+            
+
+        }
+
+        /*para po maalis yung list style na bullet na nakalagay by default sa mga unordered list.*/
+        .navbar li {
+            list-style: none;
+            font-size: 23px;
+        }
+
+        /*ito po yung container ko ng mga images, ginawa ko ulit flex para mapag tabi tabi sila*/
+        .images {
+            display: flex;
+            gap: 120px;
+            margin: auto;
+            
+            
+        }
+
+        /*ito naman po yung pagdedesign ko ng image, ginawa ko siyang block element para mag aact siya as a div, na pwede ko mamanipulate yung margin and yung other properties 
+        niya and para rin hindi sakupin nung buong picture yung buong webpage.*/
+        .images img {
+            height: 100%;
+            width: 400px; 
+            display: block;  
+        }
+
+        /*ito naman pong wrapper ay container ng images at text. ginawa ko siyang relative ang position para kahit imove siya, yung original place niya ay nag tatake pa din
+        ng space, and overflow hidden para hindi makita yung parte nung mga images na lumampas.*/
+        .wrapper {
+            position: relative;
+            width: 300px;
+            overflow: hidden;
+        }
+
+        /*ito naman po yung sa overlay ko, so position absolute siya dahil ang isang element na nakaposition absolute ay pupwesto automatically sa parent element na naka position
+        relative which is in this case, ay yung div na wrapper. width ay 100% at same sa height para masakop nito yung kabuuhan ng wrapper. yung justify content, align items 
+        at display flex ay ginamit para maicenter yung text sa container, and yung rgba ay isa pang type ng color value na pwede mo iset yung opacity nung element na yon without
+        affecting other elements. yung opacity ay naka set as 0 para hindi agad makita yung text label ko na inilagay, and yung transition tag ay ginamit ko para pag nag hover ako
+        ay smooth ang itsura ng paag labas nung overlay text.*/
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+    
+            background: rgba(0, 0, 0, 0.5); 
+            color: white;
+    
+            display: flex;
+            justify-content: center;
+            align-items: center;
+    
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        /*ito naman yung code sa hover, iseset ko lang yung wrapper na kapag hinover yon ay yung opacity ng overlay ay magiging 1.*/
+        .wrapper:hover .overlay {
+            opacity: 1;
+        }
+        
+    </style>
+    <title>Resume-Gallery</title>
+
+</head>
+<body>
+    <!---dito po yung paggagawa ng navigation bar gamit yung unordered list at anchor tag-->
+    <div class="navbar">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+    </div>
+
+    <!--ito po yung structure ng mga images ko, isang malaking div na nagcocontain ng isa pang div na nag cocontain ng isang image at isa pa ulit na div na nakapaloob yung text.-->
+    <div class="images">
+        <div class="wrapper">
+            <img src="https://i.pinimg.com/1200x/39/7a/f1/397af1bf2bad15795b8454ac7c014096.jpg" alt="">
+            <div class="overlay">Gaming</div>
+        </div>
+
+        <div class="wrapper">
+            <img src="https://i.pinimg.com/736x/61/f9/82/61f9824e8b14de039ebaaaa118dce152.jpg" alt="">
+            <div class="overlay">Comics</div>
+        </div>
+        
+        <div class="wrapper">
+            <img src="https://i.pinimg.com/736x/77/9d/52/779d529ad565508701311f0caf6e6639.jpg" alt="">
+            <div class="overlay">Pokemon</div>
+        </div>
+        
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!---ito po ang code pag import ng google fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    
+    <style>
+        /*para po ito iset yung space between elements and containers with padding, para maset yung font ng webpage as yung inimport ko, and para mawala yung
+        mga underline sa anchor tag or <a> tag. naka asterisk po meaning maaaply ito sa kabuuhan ng webpage.*/
+        * {
+            padding: 0;
+            font-family: "Bricolage Grotesque", sans-serif;
+            color: #FFFDD0;
+            text-decoration: none;
+        }
+
+        /*ito naman po ay pag set ng background and ng magiging itsura ng elements, background no repeat para hindi po mag ulit yung background kapag nag s-scroll,
+        though hindi naman nag s-scroll yung webpage in this situation, display flex para maging magkakatabi yung mga element sa loob, and flex direction para yung
+        mga elements ay mag automatically na mag tabi tabi vertically.*/
+        body {
+            background-image: url("https://wallpapercave.com/wp/wp2757874.gif");
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            
+            
+        }
+        /*Ito naman po ang ginamit ko pang design ng container ng navbar, justify content center para gumitna yung mga nav links, at display flex ulit para mag align sila horizontally.*/
+        .navbar {
+            display: flex;
+            background-color: #212D40;
+            justify-content: space-around;
+            padding: 18px;
+            width: 95%;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 20px;
+            border-radius: 14px;
+        }
+
+        /*ito po ay yung design ng unordered list na ginamit sa paggagawa ng navbar, kagaya lang po ng parent container na navbar ay may same na css properties po sila,
+        ang nadagdag lang ay align items center para macenter yung mga element vertically.*/
+        .navbar ul {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 60px;
+        }
+
+        /*para po maalis yung list style na bullet na nakalagay by default sa mga unordered list.*/
+        .navbar li {
+            list-style: none;
+        }
+
+        /*ito naman po yung container na ginawa ko para sa mga elements sa about page, same pa rin ng mga properties pero ang naiba ay may gap din and text-align na 
+        jusitfy para pumantay yung mga sentences na ilalagay ko.*/
+        .about {
+            display: flex;
+            margin: auto;
+            width: 95%;
+            padding: 20px;
+            border-radius: 14px;
+            text-align: justify;
+            justify-content: center;
+            align-items: center;
+            gap: 80px;
+            
+
+        }
+
+        /*ito naman po yung design ng line na ginawa ko which is yung hr tag, so ginitna ko lang siya gamit margin left and right = auto at width, then sinet ko lang 
+        po yung thickness(height) at color.*/
+        .line {
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 20px;
+            height: 1px;
+            width: 97%;
+            background-color: black;
+
+        }
+
+        /*bale ito po yung h2 ko na tag and ang ginawa ko ay ginitna ko lang ulit siya gamit margin auto and width.*/
+        h2 {
+            
+            width: 97%;
+            margin: auto;
+
+        }
+
+        /*so sa skills and interest section ng aking about webpage, ginawa ko pong unordered list yung mga yon and nilagyan ko lang ng konting margin para naka indent yung
+        mga bullets.*/
+        .skills ul {
+            margin-left: 17px;
+        }
+
+        /*ito naman po yung mga text na skills at interest, ginawa ko lang po ay nilakihan ko siya ng font size and nilagyan ko ng negative margin para medyo dumikit sa list.*/
+        .skills_title {
+            font-size: 32px;
+            margin-bottom: -15px;
+        }
+
+        /*ito naman po yung about text na ang ginawa ko po ay flex direction column para po pababa sila.*/
+        .about_text {
+            display: flex;
+            flex-direction: column;
+            width: 50%;
+        }
+
+        /*binago ko lang po yung font size*/
+        .about_text p, li {
+            font-size: 23px;
+        }
+
+        /*ito naman po yung pagseset ko ng image, bale ginawa ko lang po siyang rounded corners at nilagyan ng border.*/
+        .about img {
+            width: 500px;
+            height: 500px;
+            border-radius: 5px;
+            border: 2px solid black;
+        }
+
+    </style>
+    <title>Resume-About</title>
+</head>
+<body>
+    <!---dito po yung paggagawa ng navigation bar gamit yung unordered list at anchor tag-->
+    <div class="navbar">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+    </div>
+
+    <!--h2 na header po-->
+    <h2>About</h2>
+    <hr class="line"> <!--ito po yung parang break line na nilagay ko after nung header-->
+    <div class="about">
+        <div class="about_text"> <!--ito naman po yung container ng lahat lahat ng nilagay ko na text at image, lahat nakapaloob dito.-->
+            <p>Motivated and detail-oriented individual with a strong foundation in problem-solving, technology, and creative thinking. Experienced in working on technical and development-based projects, with the ability to adapt quickly and learn new tools efficiently. Demonstrates strong communication skills, teamwork, and the ability to work independently in fast-paced environments.</p>
+            <div class="skills">
+                <p class="skills_title">Skills</p>
+                <ul>
+                    <li>Problem Solving & Critical Thinking</li>
+                    <li>Basic Programming (C#, HTML, CSS, SQL)</li>
+                    <li>Game Development Fundamentals</li>
+                    <li>UI/UX Design Principles</li>
+                    <li>Microsoft Office (Word, Excel, PowerPoint)</li>
+                    <li>Debugging & Troubleshooting</li>
+                    <li>Team Collaboration</li>
+                    <li>Time Management</li>
+                </ul>
+
+                <p class="skills_title">Interest</p>
+                <ul>
+                    <li>Game Development and Interactive Design</li>
+                    <li>Software Development and Programming</li>
+                    <li>Learning New Technologies</li>
+                    <li>UI/UX Design</li>
+                    <li>Creative Digital Projects</li>
+                    <li>Technology Trends and Innovation</li>
+                </ul>
+
+            </div>
+        </div> 
+        <img src="https://img.freepik.com/free-vector/mans-face-flat-style_90220-2877.jpg?semt=ais_user_personalization&w=740&q=80" alt="icon"> <!--image tag-->
+    </div>
+</html>
